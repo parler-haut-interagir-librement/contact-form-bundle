@@ -1,8 +1,30 @@
 # Changelog
 
+[Français](CHANGELOG.fr.md)
+
 All notable changes to `phil/contact-form-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
+
+## 0.2.0-alpha - 2026-12-01
+
+### Added
+
+- The contact page answers a Mailer transport past the limit of its own `rate_limiter` as it answers a refusal of the
+  transport, `503` with the form still filled, plus a `Retry-After` of the seconds until the limiter allows another
+  message; it logs a warning, never the message. See [The page](doc/page.md).
+
+### Changed
+
+- `sender` is optional: without it, a message takes the Mailer's global `From` header, `framework.mailer.headers.From`,
+  so that the site names its sender once. `GlobalSenderPass` fails the build when there is neither.
+  `ContactMailer` takes a `?string` sender.
+
+### Security
+
+- Requires `phil/spam-protection-bundle` 0.3.2-alpha, which keeps the nonce of a token out of its lock and cache keys
+  and derives the key of the counts per client by HKDF, and no longer accepts the vulnerable versions of its own
+  dependencies; earlier versions are no longer accepted.
 
 ## 0.1.3-alpha - 2026-11-25
 

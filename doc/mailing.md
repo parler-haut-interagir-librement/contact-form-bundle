@@ -4,7 +4,7 @@
 
 | Part | Is | Why |
 |---|---|---|
-| `From` | The `sender` | A visitor's address in `From` fails the domain's SPF and DMARC, and the message lands in spam |
+| `From` | The `sender`, or else the Mailer's global `From` header | A visitor's address in `From` fails the domain's SPF and DMARC, and the message lands in spam |
 | `To` | The `Recipients` of the message | |
 | `Reply-To` | The visitor, with their name | Answering answers them |
 | `Subject` | The `subject_prefix`, then the subject or the visitor's name | |
@@ -27,4 +27,7 @@ until someone retries or removes it.
 
 What stays the application's: the mailer's own configuration — DSN, `X-Transport`, `envelope`, `headers` —, which the
 transports apply as they would to any email, and the emails it sends itself. A controller of the application that
-calls `ContactMailer::send()` catches `TransportExceptionInterface`, as the bundle's page does.
+calls `ContactMailer::send()` catches `TransportExceptionInterface`, as the bundle's page does, and the
+`RateLimitExceededException` of symfony/rate-limiter, which a Mailer transport given a `rate_limiter` throws past its
+limit before it sends anything. That limiter is the ceiling of the provider account, shared by every package that sends
+through the transport; the page answers it with `503` and a `Retry-After`.

@@ -1,11 +1,11 @@
-<!-- phil-dev source-sha256=b1bcb9dc56b64014f2b5ac7c3007e23e8f8038e17a924234c5f2571fb4e3e77b -->
+<!-- phil-dev source-sha256=826df639fce6e0c059cadeae00a05646af91a38ee48b6aaa425570ac13cb7e9d -->
 # Envoi du courriel
 
 `ContactMailer` envoie un `TemplatedEmail` :
 
 | Partie | Contenu | Pourquoi |
 |---|---|---|
-| `From` | Le `sender` | L'adresse d'un visiteur dans `From` échoue aux vérifications SPF et DMARC du domaine, et le message aboutit dans les pourriels |
+| `From` | Le `sender`, sinon l'en-tête `From` global du Mailer | L'adresse d'un visiteur dans `From` échoue aux vérifications SPF et DMARC du domaine, et le message aboutit dans les pourriels |
 | `To` | Les `Recipients` du message | |
 | `Reply-To` | Le visiteur, avec son nom | Répondre, c'est lui répondre |
 | `Subject` | Le `subject_prefix`, puis le sujet ou le nom du visiteur | |
@@ -30,4 +30,7 @@ le transport et par son transport d'échecs jusqu'à ce que quelqu'un le relance
 Ce qui reste à l'application : la configuration propre du service d'envoi — DSN, `X-Transport`, `envelope`, `headers` —,
 que les transports appliquent comme à n'importe quel courriel, et les courriels qu'elle envoie elle-même. Un contrôleur
 de l'application qui appelle `ContactMailer::send()` attrape `TransportExceptionInterface`, comme le fait la page du
-bundle.
+bundle, et la `RateLimitExceededException` de symfony/rate-limiter, que lève avant tout envoi un transport de Mailer
+auquel on a donné un `rate_limiter`, une fois sa limite dépassée. Ce limiteur est le plafond du compte chez le
+fournisseur, partagé par tous les paquets qui envoient par le transport ; la page y répond par `503` et un
+`Retry-After`.

@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=b1e40a746de4ff58c987eb28dc12b722130d3f2fa80dca1be3c1acaa0c1bc99e -->
+<!-- phil-dev source-sha256=28a4a4be18c34882eddbd9c6b473b4cf20ecb80c56070af342a85e383742a5db -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -7,9 +7,29 @@ Tous les changements notables de `phil/contact-form-bundle` sont consignés dans
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
 
-## Non publié
+## 0.2.2-alpha - 2026-12-16
 
-La prochaine version est la 0.2.1-alpha.
+### Modifié
+
+- Exige `phil/spam-protection-bundle` 0.4, la version mineure publiée le 2026-12-11, et aucune plus ancienne.
+- Les dépendances de développement prennent `phil/spam-protection` 0.2, la version mineure publiée le 2026-12-08, et
+  aucune plus ancienne.
+
+### Sécurité
+
+- Exige `symfony/form`, `symfony/http-foundation`, `symfony/mailer`, `symfony/mime` et `symfony/validator` en 8.2.2 :
+  les versions de sécurité de Symfony du 2026-12-16 corrigent les avis sur les versions antérieures, qui ne sont plus
+  acceptées. Les avis corrigés : `symfony/form` `CVE-2026-151734` et `CVE-2026-149616` ; `symfony/http-foundation`
+  `CVE-2026-149603` (élevé), `CVE-2026-149628` (élevé), `CVE-2026-151726` (élevé), `CVE-2026-149601`, `CVE-2026-149602`,
+  `CVE-2026-149622`, `CVE-2026-151222` et `CVE-2026-150267` ; `symfony/mailer` `CVE-2026-149610` et `CVE-2026-151733` ;
+  `symfony/mime` `CVE-2026-149604` (élevé), `CVE-2026-149605` (élevé), `CVE-2026-149606` (élevé), `CVE-2026-149607` et
+  `CVE-2026-149608` ; `symfony/validator` `CVE-2026-151738` (élevé).
+- Exige `phil/email-address` 0.1.1-alpha, sa dernière version de sécurité ; les versions antérieures ne sont plus
+  acceptées.
+- Exige `phil/spam-protection-bundle` 0.4.2-alpha, sa dernière version de sécurité ; les versions antérieures ne sont
+  plus acceptées.
+
+## 0.2.1-alpha - 2026-12-08
 
 ### Sécurité
 

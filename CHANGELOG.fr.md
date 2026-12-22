@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=522497596a290aca8e1547b83a5fb941210461018043d185d0689af80ab5813d -->
+<!-- phil-dev source-sha256=a42918c393d6040ad00b774104a5f267ab9237c9a9c4c7bdb14fd3ab9528fe01 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,16 @@
 Tous les changements notables de `phil/contact-form-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.4-alpha - 2026-12-22
+
+### Sécurité
+
+- Exige `twig/twig` 3.32.1 : la version de sécurité de Twig du 2026-12-21 corrige les avis sur les versions antérieures,
+  qui ne sont plus acceptées. Les avis corrigés : `CVE-2026-156287` (élevé), `CVE-2026-156288`, `CVE-2026-156285` et
+  `CVE-2026-156286`.
+- Exige `phil/spam-protection-bundle` 0.4.3-alpha, son dernier correctif de sécurité ; les versions antérieures ne sont
+  plus acceptées.
 
 ## 0.2.3-alpha - 2026-12-18
 
